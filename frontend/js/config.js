@@ -7,4 +7,4 @@
  *                   backend di https://nama-service.onrender.com).
  *                   Wajib set CORS_ORIGIN=<url frontend> di environment backend.
  */
-window.SIABSENSI_API = '';
+window.SIABSENSI_API = 'https://script.google.com/macros/s/…/exec';
