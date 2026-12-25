@@ -2,7 +2,14 @@
 'use strict';
 
 const API_BASE = (typeof window !== 'undefined' && window.SIABSENSI_API) ? String(window.SIABSENSI_API).replace(/\/+$/, '') : '';
-function apiUrl(path) { return API_BASE + path; }
+/* Mode jembatan 100% Google: SIABSENSI_API berisi URL Google Apps Script Web App (/exec).
+   Semua request dikirim sebagai POST text/plain (tanpa preflight CORS) dengan HTTP handler
+   route di sisi Google. GET dipakai lewat ?path=... untuk fetch sederhana. */
+const BRIDGE_MODE = /script\.google(usercontent)?\.com/.test(API_BASE);
+function apiUrl(path) {
+  if (BRIDGE_MODE) return API_BASE + (API_BASE.includes('?') ? '&' : '?') + 'path=' + encodeURIComponent(String(path));
+  return API_BASE + path;
+}
 
 /* ---------- Storage aman: beberapa environment (iframe sandbox, mode privat) ----------
    memblokir localStorage. Sediakan fallback memori + serah-terima sesi lewat URL hash. */
@@ -69,19 +76,35 @@ const API = {
     const opt = { method, headers: { ...headers } };
     if (body !== undefined) { opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
     const t = API.token();
-    if (t) opt.headers['Authorization'] = 'Bearer ' + t;
     let res;
-    try { res = await fetch(apiUrl(path), opt); }
-    catch (e) { return { ok: false, status: 0, message: 'Koneksi internet bermasalah atau server tidak terjangkau.' }; }
+    if (BRIDGE_MODE) {
+      try {
+        if (method === 'GET') {
+          res = await fetch(apiUrl(path) + '&token=' + encodeURIComponent(t || ''), { method: 'GET' });
+        } else {
+          res = await fetch(API_BASE, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ method, path, body, token: t || '', ua: (typeof navigator !== 'undefined' ? navigator.userAgent : 'web') })
+          });
+        }
+      } catch (e) { return { ok: false, status: 0, message: 'Koneksi internet bermasalah atau server tidak terjangkau.' }; }
+    } else {
+      if (t) opt.headers['Authorization'] = 'Bearer ' + t;
+      try { res = await fetch(apiUrl(path), opt); }
+      catch (e) { return { ok: false, status: 0, message: 'Koneksi internet bermasalah atau server tidak terjangkau.' }; }
+    }
     let data = null;
     try { data = await res.json(); } catch { data = { ok: false, message: 'Respon server tidak valid.' }; }
-    if (res.status === 401 && !path.startsWith('/api/auth/login')) {
+    // Mode jembatan: HTTP selalu 200 — kode semantik ada di field "status" body
+    const status = (BRIDGE_MODE && data && data.status) ? data.status : res.status;
+    if (status === 401 && !path.startsWith('/api/auth/login')) {
       API.clearSession();
       showToast('Sesi berakhir. Silakan login kembali.', 'error');
       setTimeout(() => { window.location.href = '/'; }, 1200);
       throw new Error('unauthorized');
     }
-    return { status: res.status, ...(data || {}) };
+    return { status, ...(data || {}) };
   },
   async logout() { try { await API.call('/api/auth/logout', { method: 'POST' }); } catch (_) {} API.clearSession(); window.location.href = '/'; }
 };

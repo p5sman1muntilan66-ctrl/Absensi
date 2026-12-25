@@ -323,8 +323,18 @@ function parseCsv(text) {
   });
 }
 
-/* Unduh CSV dengan Authorization header */
+/* Unduh CSV — mode jembatan (Google): ambil teks CSV via bridge -> Blob.
+   Mode klasik: fetch langsung dengan Bearer seperti sebelumnya. */
 async function downloadWithAuth(url, filename) {
+  if (typeof BRIDGE_MODE !== 'undefined' && BRIDGE_MODE) {
+    const r = await API.call(url, { method: 'GET' });
+    if (!r || !r.csv) { showToast('Gagal mengunduh berkas.', 'error'); return; }
+    const blob = new Blob([r.csv], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = filename || r.filename || 'unduhan.csv'; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+    return;
+  }
   const res = await fetch(url, { headers: { Authorization: 'Bearer ' + API.token() } });
   if (!res.ok) { showToast('Gagal mengunduh berkas.', 'error'); return; }
   const blob = await res.blob();

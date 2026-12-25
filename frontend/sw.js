@@ -1,6 +1,6 @@
 /* sw.js — Service Worker SIA SMA N 1 Muntilan (PWA)
    Strategi: cache-first untuk aset statis; network-only untuk /api & /media. */
-const CACHE = 'siabsensi-v2';
+const CACHE = 'siabsensi-v3';
 const SHELL = ['/', '/index.html', '/siswa.html', '/admin.html', '/css/style.css', '/js/config.js', '/js/common.js', '/js/login.js', '/js/siswa.js', '/js/admin.js', '/manifest.json', '/assets/logo-smanda.png', '/assets/icon-192.png'];
 
 self.addEventListener('install', (e) => {
