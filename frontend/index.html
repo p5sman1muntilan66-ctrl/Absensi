@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#10254a" />
+<meta name="description" content="Sistem Informasi Absensi Siswa Harian SMA Negeri 1 Muntilan — absensi mandiri berbasis GPS, selfie wajah, dan terintegrasi Google Spreadsheet." />
+<title>Sistem Informasi Absensi Siswa Harian | SMA Negeri 1 Muntilan</title>
+<link rel="icon" href="/assets/logo-smanda.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<main class="landing">
+  <!-- ===== Panel branding ===== -->
+  <section class="brand-panel">
+    <div class="brand-inner">
+      <div class="brand-top">
+        <img class="brand-logo" id="brandLogo" src="/assets/logo-smanda.png" alt="Logo SMA Negeri 1 Muntilan" />
+        <div>
+          <div class="school" id="brandSchool">SMA NEGERI 1 MUNTILAN</div>
+          <div class="tp">Tahun Pelajaran <span id="brandTP">2026/2027</span> &bull; Semester <span id="brandSem">Ganjil</span></div>
+        </div>
+      </div>
+
+      <h1 class="app-title">Sistem Informasi<br /><em>Absensi Siswa</em> Harian</h1>
+      <p class="app-sub">Absensi mandiri yang akurat &amp; transparan — verifikasi lokasi GPS sekolah, selfie wajah langsung dari kamera, dan data tercatat otomatis ke Google Spreadsheet SMA Negeri 1 Muntilan.</p>
+
+      <div class="clock-card" aria-hidden="true">
+        <div class="clock-time" id="bigClock">--:--:--</div>
+        <div class="clock-date" id="bigDate">Memuat tanggal&hellip;</div>
+      </div>
+
+      <div class="feature-list">
+        <div class="feature-item"><span class="fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span><b>Verifikasi GPS sekolah</b> — jarak dihitung rumus Haversine, absensi hanya dalam radius yang ditetapkan.</span></div>
+        <div class="feature-item"><span class="fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span><span><b>Selfie wajah langsung</b> — foto dari kamera depan dengan panduan posisi &amp; pemeriksaan kualitas foto.</span></div>
+        <div class="feature-item"><span class="fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 4v5"/></svg></span><span><b>Tersinkron Google Spreadsheet</b> — setiap absensi tercatat otomatis beserta foto ke Google Drive sekolah.</span></div>
+      </div>
+
+      <div class="brand-foot">
+        <span>SMA NEGERI 1 MUNTILAN &bull; Waktu server: Asia/Jakarta (WIB)</span>
+        <span>v1.0 &bull; PWA siap pasang</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Panel login ===== -->
+  <section class="login-panel">
+    <form class="login-card" id="loginForm" autocomplete="on" novalidate>
+      <div class="login-mobile-brand">
+        <img id="mobileLogo" src="/assets/logo-smanda.png" alt="Logo SMA Negeri 1 Muntilan" />
+        <div style="font-weight:800;color:var(--navy-800);margin-top:6px;">SMA NEGERI 1 MUNTILAN</div>
+        <div class="muted">Sistem Informasi Absensi Siswa Harian</div>
+      </div>
+
+      <h2>Masuk ke Akun Anda</h2>
+      <p class="muted">Gunakan username dan password yang diberikan sekolah. Hubungi wali kelas bila lupa password.</p>
+
+      <div class="field">
+        <label for="username">Username / NIS</label>
+        <div class="input-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+          <input class="input" id="username" name="username" type="text" inputmode="text" autocomplete="username" placeholder="Contoh: 24251001" required autocapitalize="none" autocorrect="off" spellcheck="false" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required />
+          <button type="button" class="pass-toggle" id="togglePass" aria-label="Tampilkan password">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block btn-lg" id="btnLogin">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5M15 12H3"/></svg>
+        Masuk
+      </button>
+
+      <p id="loginError" class="notice danger" style="display:none;margin-top:14px;" role="alert"></p>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;flex-wrap:wrap;">
+        <span class="muted">Lupa password? Hubungi admin / wali kelas.</span>
+        <a class="link-inline" href="#" id="adminHint">Login sebagai Admin →</a>
+      </div>
+
+      <div class="notice info" style="margin-top:16px;">
+        <b>Privasi data:</b> Foto selfie &amp; data lokasi hanya digunakan untuk keperluan absensi sekolah dan terlindungi sesuai UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi. Absensi hanya dalam radius <b id="radiusInfo">±100 m</b> dari sekolah.
+      </div>
+    </form>
+  </section>
+</main>
+
+<script src="/js/config.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/login.js"></script>
+</body>
+</html>

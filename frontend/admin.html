@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#10254a" />
+<title>Dashboard Admin | SIABSENSI SMA Negeri 1 Muntilan</title>
+<link rel="icon" href="/assets/logo-smanda.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <img class="tb-logo" id="tbLogo" src="/assets/logo-smanda.png" alt="Logo sekolah" />
+    <div>
+      <div class="tb-title">SIABSENSI <span style="color:var(--sky-400)">ADMIN</span> &bull; SMA N 1 Muntilan</div>
+      <div class="tb-sub">Panel Administrasi Absensi</div>
+    </div>
+    <div class="tb-right">
+      <div class="tb-clock"><div class="t" id="tbClock">--:--:--</div><div class="d" id="tbDate">—</div></div>
+      <div class="avatar" id="tbAvatar" title="Admin">AD</div>
+      <button class="icon-btn" style="background:rgba(255,255,255,.12);color:#fff" id="btnLogout" title="Keluar" aria-label="Keluar">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="admin-layout">
+    <!-- ===== Sidebar ===== -->
+    <nav class="sidebar" aria-label="Menu administrator" id="sidebar">
+      <button class="side-link active" data-view="viewDashboard"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg><span class="txt">Dashboard</span></button>
+      <button class="side-link" data-view="viewMonitoring"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="txt">Monitoring Live</span></button>
+      <button class="side-link" data-view="viewSiswa"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c.6-3.4 3.2-5.4 6.5-5.4s5.9 2 6.5 5.4"/><path d="M16 4.5a3.2 3.2 0 0 1 0 6.2M21 20c-.3-2.4-1.7-4-4-4.9"/></svg><span class="txt">Data Siswa</span></button>
+      <button class="side-link" data-view="viewLaporan"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6M9 9h1"/></svg><span class="txt">Laporan &amp; Rekap</span></button>
+      <button class="side-link" data-view="viewPengaturan"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="txt">Pengaturan</span></button>
+      <button class="side-link" data-view="viewAdmins"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/><path d="M9.5 12l2 2 3.5-3.5"/></svg><span class="txt">Akun Admin</span></button>
+      <button class="side-link" data-view="viewLogs"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.3"/><circle cx="3.5" cy="12" r="1.3"/><circle cx="3.5" cy="18" r="1.3"/></svg><span class="txt">Log Aktivitas</span></button>
+      <div class="side-foot">SIABSENSI v1.0<br />SMA Negeri 1 Muntilan<br />Data tersinkron Google Sheets</div>
+    </nav>
+
+    <!-- ===== Konten ===== -->
+    <main class="admin-main">
+
+      <!-- ===== VIEW: DASHBOARD ===== -->
+      <section class="view active" id="viewDashboard">
+        <div class="section-title">
+          <div><h2>Dashboard Kehadiran</h2><p class="muted" id="dashTanggal">—</p></div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="badge b-ok" id="sheetsBadge" style="display:none;">Sheets Terhubung</span>
+            <span class="badge b-warn" id="sheetsBadgeOff" style="display:none;">Mode Lokal — atur di Pengaturan</span>
+            <button class="btn btn-outline btn-sm" id="btnRefreshDash">↻ Muat ulang</button>
+          </div>
+        </div>
+        <div class="grid cols-auto" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:18px;" id="kpiGrid"></div>
+
+        <div class="grid" style="grid-template-columns: 1.6fr 1fr;" id="chartGrid">
+          <div class="card">
+            <h3>Tren Kehadiran 30 Hari Terakhir</h3>
+            <div id="trendChart" role="img" aria-label="Grafik batang kehadiran 30 hari"></div>
+            <div class="chart-legend"><span><i class="dot" style="background:#0ea5e9"></i>Hadir</span><span><i class="dot" style="background:#f59e0b"></i>Terlambat</span><span><i class="dot" style="background:#a855f7"></i>Izin/Sakit</span><span><i class="dot" style="background:#ef4444"></i>Alpa</span></div>
+          </div>
+          <div class="card">
+            <h3>Kehadiran per Kelas (Hari Ini)</h3>
+            <div id="kelasChart"></div>
+            <hr class="hr" />
+            <h3 style="margin-top:0;">Persentase Kehadiran (30 hari)</h3>
+            <div style="display:flex;align-items:center;gap:18px;">
+              <div id="donutChart" style="flex:0 0 auto;"></div>
+              <div><div style="font-size:38px;font-weight:800;color:var(--navy-800);letter-spacing:-.02em;" id="persenBesar">–</div><div class="muted">hadir + terlambat + dinas terhadap seluruh catatan 30 hari</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== VIEW: MONITORING ===== -->
+      <section class="view" id="viewMonitoring">
+        <div class="section-title">
+          <div><h2>Monitoring Absensi Real-Time</h2><p class="muted">Diperbarui otomatis setiap 15 detik • <span id="monCount">0</span> siswa tercatat</p></div>
+          <div class="filters" style="margin:0;">
+            <input type="date" class="input" id="monTanggal" />
+            <select class="input" id="monKelas"><option value="">Semua kelas</option></select>
+            <select class="input" id="monStatus"><option value="">Semua status</option><option>HADIR</option><option>TERLAMBAT</option><option>IZIN</option><option>SAKIT</option><option>ALPA</option><option>DINAS SEKOLAH</option></select>
+            <input class="input" id="monQuery" placeholder="Cari nama / NIS…" />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>No</th><th>Foto</th><th>Nama Siswa</th><th>Kelas</th><th>Jam Masuk</th><th>Jam Pulang</th><th>Lokasi</th><th>Jarak / Akurasi</th><th>Status</th><th>Ubah</th></tr></thead>
+            <tbody id="monBody"><tr><td colspan="10" class="muted">Memuat…</td></tr></tbody>
+          </table>
+        </div>
+        <p class="muted" style="margin-top:10px;">Klik foto untuk memperbesar. Klik “Peta” untuk membuka lokasi GPS siswa di OpenStreetMap.</p>
+      </section>
+
+      <!-- ===== VIEW: DATA SISWA ===== -->
+      <section class="view" id="viewSiswa">
+        <div class="section-title">
+          <div><h2>Manajemen Data Siswa</h2><p class="muted" id="siswaCount">— siswa</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" id="btnExportSiswa">⇩ Unduh CSV</button>
+            <label class="btn btn-outline btn-sm" style="cursor:pointer;">⇧ Impor CSV<input type="file" id="importCsvInput" accept=".csv,text/csv" hidden /></label>
+            <button class="btn btn-primary btn-sm" id="btnAddSiswa">+ Tambah Siswa</button>
+          </div>
+        </div>
+        <div class="notice info" style="margin-bottom:12px;">Format impor CSV: kolom <code>nis,nisn,nama_lengkap,kelas,jurusan,no_hp,username</code> (baris pertama = header). Siswa baru diberi password awal <b>siswa123</b> — wajib diganti setelah login pertama.</div>
+        <div class="filters">
+          <input class="input" id="siswaQuery" placeholder="Cari nama / NIS / NISN / kelas…" style="min-width:260px;" />
+          <select class="input" id="siswaKelas"><option value="">Semua kelas</option></select>
+        </div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>NIS</th><th>Nama Lengkap</th><th>Kelas</th><th>NISN</th><th>No HP</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="siswaBody"><tr><td colspan="7" class="muted">Memuat…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== VIEW: LAPORAN ===== -->
+      <section class="view" id="viewLaporan">
+        <div class="section-title">
+          <div><h2>Rekapitulasi &amp; Laporan</h2><p class="muted">Filter periode, unduh CSV/Excel, atau cetak PDF profesional.</p></div>
+        </div>
+        <div class="card" style="margin-bottom:14px;">
+          <div class="filters" style="margin:0;">
+            <label class="muted">Dari<br /><input type="date" class="input" id="repFrom" /></label>
+            <label class="muted">Sampai<br /><input type="date" class="input" id="repTo" /></label>
+            <label class="muted">Kelas<br /><select class="input" id="repKelas"><option value="">Semua kelas</option></select></label>
+            <label class="muted">Status<br /><select class="input" id="repStatus"><option value="">Semua status</option><option>HADIR</option><option>TERLAMBAT</option><option>IZIN</option><option>SAKIT</option><option>ALPA</option><option>DINAS SEKOLAH</option></select></label>
+            <label class="muted">Cari<br /><input class="input" id="repQuery" placeholder="Nama / NIS…" /></label>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" id="btnRunReport">Tampilkan</button>
+            <button class="btn btn-outline btn-sm" id="btnDownloadCsv">⇩ Unduh CSV</button>
+            <button class="btn btn-outline btn-sm" id="btnPrintReport">⎙ Cetak / PDF</button>
+            <button class="btn btn-outline btn-sm" id="btnAutoAlpa" title="Buat catatan ALPA untuk semua siswa aktif tanpa catatan pada tanggal akhir periode">＋ Tandai ALPA massal</button>
+          </div>
+        </div>
+        <div id="printArea">
+          <div class="card">
+            <div style="text-align:center;margin-bottom:14px;">
+              <img id="printLogo" src="/assets/logo-smanda.png" alt="Logo" style="width:64px;height:64px;object-fit:contain;" />
+              <div style="font-weight:800;color:var(--navy-800);">SMA NEGERI 1 MUNTILAN</div>
+              <div style="font-weight:700;">REKAPITULASI ABSENSI SISWA HARIAN</div>
+              <div class="muted" id="printPeriode">Periode: —</div>
+            </div>
+            <div id="repSummary" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;"></div>
+            <div class="table-wrap">
+              <table class="data">
+                <thead><tr><th>No</th><th>Tanggal</th><th>NIS</th><th>Nama</th><th>Kelas</th><th>Masuk</th><th>Pulang</th><th>Status</th><th>Keterangan</th></tr></thead>
+                <tbody id="repBody"><tr><td colspan="9" class="muted">Pilih periode lalu klik Tampilkan.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== VIEW: PENGATURAN ===== -->
+      <section class="view" id="viewPengaturan">
+        <div class="section-title"><div><h2>Pengaturan Sekolah &amp; Integrasi</h2><p class="muted">Perubahan langsung berlaku tanpa mengubah kode program.</p></div></div>
+
+        <form id="settingsForm" class="grid" style="gap:16px;max-width:980px;">
+          <!-- Identitas sekolah -->
+          <div class="card">
+            <h3>Identitas Sekolah</h3>
+            <div class="two-col">
+              <div class="field"><label for="setNama">Nama Sekolah</label><input class="input" id="setNama" name="namaSekolah" required /></div>
+              <div class="field"><label for="setAlamat">Alamat Sekolah</label><input class="input" id="setAlamat" name="alamatSekolah" /></div>
+              <div class="field"><label for="setTP">Tahun Pelajaran</label><input class="input" id="setTP" name="tahunPelajaran" placeholder="2026/2027" /></div>
+              <div class="field"><label for="setSem">Semester</label><select class="input" id="setSem" name="semester"><option>Ganjil</option><option>Genap</option></select></div>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>Logo Sekolah</label>
+              <div style="display:flex;align-items:center;gap:14px;">
+                <img id="logoPreview" src="/assets/logo-smanda.png" alt="Logo" style="width:72px;height:72px;object-fit:contain;background:#f1f5f9;border-radius:12px;border:1px solid var(--line);" />
+                <label class="btn btn-outline btn-sm" style="cursor:pointer;">Unggah logo baru<input type="file" id="logoInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden /></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Titik lokasi sekolah -->
+          <div class="card">
+            <h3>Titik Lokasi &amp; Radius Absensi (GPS)</h3>
+            <div class="form-grid">
+              <div class="field"><label for="setLat">Latitude Sekolah</label><input class="input" id="setLat" name="latitudeSekolah" type="number" step="any" required /></div>
+              <div class="field"><label for="setLng">Longitude Sekolah</label><input class="input" id="setLng" name="longitudeSekolah" type="number" step="any" required /></div>
+              <div class="field"><label for="setRadius">Radius Absensi (meter)</label><input class="input" id="setRadius" name="radiusAbsensi" type="number" min="10" max="5000" required /></div>
+              <div class="field"><label for="setAcc">Batas Akurasi GPS (meter)</label><input class="input" id="setAcc" name="akurasiGpsMax" type="number" min="10" max="1000" required /></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+              <button type="button" class="btn btn-outline btn-sm" id="btnGetMyLocation">◎ Ambil titik lokasi saya (berdiri di sekolah)</button>
+              <a class="btn btn-ghost btn-sm" id="btnOpenOsm" target="_blank" rel="noopener">Lihat di peta ↗</a>
+            </div>
+            <p class="muted" style="margin-top:8px;">Berdirilah di titik utama sekolah (mis. gerbang/lapangan), klik tombol di atas, lalu Simpan. Radius 100 m direkomendasikan.</p>
+          </div>
+
+          <!-- Jam absensi -->
+          <div class="card">
+            <h3>Jam Absensi (WIB)</h3>
+            <div class="form-grid">
+              <div class="field"><label for="setJamMulai">Absen Masuk dibuka</label><input class="input" id="setJamMulai" name="jamMulaiAbsen" type="time" required /></div>
+              <div class="field"><label for="setBatasTelat">Batas Tepat Waktu</label><input class="input" id="setBatasTelat" name="batasTerlambat" type="time" required /></div>
+              <div class="field"><label for="setAkhirMasuk">Absen Masuk ditutup</label><input class="input" id="setAkhirMasuk" name="akhirAbsenMasuk" type="time" required /></div>
+              <div class="field"><label for="setJamPulang">Absen Pulang dibuka</label><input class="input" id="setJamPulang" name="jamMulaiPulang" type="time" required /></div>
+              <div class="field"><label for="setAkhirPulang">Absen Pulang ditutup</label><input class="input" id="setAkhirPulang" name="akhirAbsenPulang" type="time" required /></div>
+            </div>
+          </div>
+
+          <!-- Hari libur -->
+          <div class="card">
+            <h3>Hari Libur Sekolah</h3>
+            <div id="holidayList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input type="date" class="input" id="holidayDate" style="width:auto;" />
+              <input class="input" id="holidayNote" placeholder="Keterangan (mis. Hari Raya Idulfitri)" style="flex:1;min-width:200px;" />
+              <button type="button" class="btn btn-outline btn-sm" id="btnAddHoliday">+ Tambah</button>
+            </div>
+            <p class="muted" style="margin-top:8px;">Pada hari libur, tombol absen siswa otomatis dinonaktifkan.</p>
+          </div>
+
+          <!-- Integrasi Google Sheets & Drive -->
+          <div class="card" style="border:2px solid var(--sky-300);">
+            <h3>Integrasi Google Spreadsheet &amp; Drive</h3>
+            <div class="notice info" style="margin-bottom:12px;">Aplikasi tidak menyimpan kredensial rahasia di kode. Absensi &amp; selfie dikirim melalui <b>Google Apps Script Web App</b> milik sekolah. Ikuti panduan <code>PANDUAN.md</code> (bagian 5) untuk membuat &amp; men-deploy script, lalu tempel URL <code>/exec</code> di bawah.</div>
+            <div class="field"><label for="setScriptUrl">URL Web App Apps Script (…/exec)</label><input class="input" id="setScriptUrl" name="sheetsWebappUrl" type="url" placeholder="https://script.google.com/macros/s/AKfyc.../exec" /></div>
+            <div class="form-grid">
+              <div class="field"><label for="setSheetId">ID Spreadsheet</label><input class="input" id="setSheetId" name="spreadsheetId" placeholder="1cFC-vgywiOYqXIrI9nKKq476c896ZvMZqtuaHn90OEo" /></div>
+              <div class="field"><label for="setFolderId">ID Folder Google Drive (selfie)</label><input class="input" id="setFolderId" name="driveFolderId" placeholder="1l7_wqttYz2RuVWsPZyl76qXSCP5K2OYm" /></div>
+            </div>
+            <div class="field"><label for="setSecret">Secret Key (harus sama dengan SECRET di Apps Script)</label><input class="input" id="setSecret" name="sheetsSecret" autocomplete="off" placeholder="Contoh: smanda-secret-2026" /></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sky btn-sm" id="btnTestSheets">⚡ Uji Koneksi</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnSetupSheets">⚙ Inisialisasi Sheet (buat 5 sheet + header)</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnSyncSiswa">⇩ Sinkron Data Siswa dari Sheet</button>
+            </div>
+            <div id="sheetsTestResult" class="muted" style="margin-top:10px;"></div>
+          </div>
+
+          <div style="display:flex;gap:10px;">
+            <button type="submit" class="btn btn-primary btn-lg">💾 Simpan Pengaturan</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ===== VIEW: AKUN ADMIN ===== -->
+      <section class="view" id="viewAdmins">
+        <div class="section-title">
+          <div><h2>Manajemen Akun Administrator</h2><p class="muted">Akun admin terpisah dari akun siswa. Level: SUPERADMIN / ADMIN / OPERATOR.</p></div>
+          <button class="btn btn-primary btn-sm" id="btnAddAdmin">+ Tambah Admin</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Username</th><th>Nama</th><th>Level</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="adminBody"><tr><td colspan="5" class="muted">Memuat…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== VIEW: LOG ===== -->
+      <section class="view" id="viewLogs">
+        <div class="section-title"><div><h2>Log Aktivitas Sistem</h2><p class="muted">200 aktivitas terakhir (login, absensi, perubahan data, pengaturan).</p></div><button class="btn btn-outline btn-sm" id="btnRefreshLogs">↻ Muat ulang</button></div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Waktu</th><th>User</th><th>Aktivitas</th><th>Keterangan</th><th>IP</th><th>Perangkat</th></tr></thead>
+            <tbody id="logsBody"><tr><td colspan="6" class="muted">Memuat…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ===== MODAL: Tambah/Edit Siswa ===== -->
+<div class="modal-backdrop" id="siswaModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head"><h3 id="siswaModalTitle">Tambah Siswa</h3><button class="icon-btn" id="btnCloseSiswaModal" aria-label="Tutup"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <form id="siswaForm">
+      <input type="hidden" id="fIdSiswa" />
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field"><label for="fNis">NIS *</label><input class="input" id="fNis" required /></div>
+          <div class="field"><label for="fNisn">NISN</label><input class="input" id="fNisn" /></div>
+        </div>
+        <div class="field"><label for="fNama">Nama Lengkap *</label><input class="input" id="fNama" required /></div>
+        <div class="form-grid">
+          <div class="field"><label for="fKelas">Kelas *</label><input class="input" id="fKelas" placeholder="X MIPA 1" required /></div>
+          <div class="field"><label for="fJurusan">Jurusan / Kelompok</label><input class="input" id="fJurusan" placeholder="MIPA / IPS" /></div>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label for="fHp">Nomor HP</label><input class="input" id="fHp" placeholder="08xxxxxxxxxx" /></div>
+          <div class="field"><label for="fUsername">Username</label><input class="input" id="fUsername" placeholder="Default = NIS" /></div>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label for="fPassword">Password (kosongkan = tetap)</label><input class="input" id="fPassword" type="password" placeholder="Min. 6 karakter" autocomplete="new-password" /></div>
+          <div class="field"><label for="fStatus">Status Akun</label><select class="input" id="fStatus"><option>AKTIF</option><option>NONAKTIF</option></select></div>
+        </div>
+      </div>
+      <div class="modal-foot"><button type="button" class="btn btn-ghost" id="btnCancelSiswa">Batal</button><button type="submit" class="btn btn-primary">Simpan</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== MODAL: Tambah Admin ===== -->
+<div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head"><h3>Tambah Akun Admin</h3><button class="icon-btn" id="btnCloseAdminModal" aria-label="Tutup"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <form id="adminForm">
+      <div class="modal-body">
+        <div class="field"><label for="aNama">Nama Admin *</label><input class="input" id="aNama" required /></div>
+        <div class="form-grid">
+          <div class="field"><label for="aUsername">Username *</label><input class="input" id="aUsername" required autocomplete="off" /></div>
+          <div class="field"><label for="aLevel">Level Akses</label><select class="input" id="aLevel"><option>ADMIN</option><option>SUPERADMIN</option><option>OPERATOR</option></select></div>
+        </div>
+        <div class="field"><label for="aPassword">Password * (min. 6 karakter)</label><input class="input" id="aPassword" type="password" required minlength="6" autocomplete="new-password" /></div>
+      </div>
+      <div class="modal-foot"><button type="button" class="btn btn-ghost" id="btnCancelAdmin">Batal</button><button type="submit" class="btn btn-primary">Buat Akun</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== MODAL: Detail Monitoring ===== -->
+<div class="modal-backdrop" id="monDetailModal" role="dialog" aria-modal="true">
+  <div class="modal wide">
+    <div class="modal-head"><h3 id="monDetailTitle">Detail Absensi</h3><button class="icon-btn" id="btnCloseMonDetail" aria-label="Tutup"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-body" id="monDetailBody"></div>
+  </div>
+</div>
+
+<script src="/js/config.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

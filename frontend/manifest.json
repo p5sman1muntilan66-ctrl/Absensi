@@ -1,0 +1,17 @@
+{
+  "name": "SIABSENSI — SMA Negeri 1 Muntilan",
+  "short_name": "SIABSENSI",
+  "description": "Sistem Informasi Absensi Siswa Harian berbasis GPS & Selfie Wajah — SMA Negeri 1 Muntilan. Terintegrasi Google Spreadsheet.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10254a",
+  "theme_color": "#10254a",
+  "lang": "id",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

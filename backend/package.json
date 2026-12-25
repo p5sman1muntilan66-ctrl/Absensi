@@ -1,0 +1,18 @@
+{
+  "name": "sia-sma1-muntilan",
+  "version": "1.0.0",
+  "description": "Sistem Informasi Absensi Siswa Harian berbasis GPS & Selfie - SMA Negeri 1 Muntilan, terintegrasi Google Spreadsheet",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "type": "module"
+}
